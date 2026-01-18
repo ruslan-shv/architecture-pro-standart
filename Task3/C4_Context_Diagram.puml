@@ -1,0 +1,26 @@
+@startuml C4_Context_Diagram
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title C4: Диаграмма контекста - Система открытия депозитов онлайн
+
+Person(client, "Клиент", "Просматривает депозиты и подаёт заявки через сайт и интернет-банк")
+Person(back_office_manager, "Менеджер бэк-офиса депозитов", "Обрабатывает заявки на депозиты и управляет ставками")
+Person(call_center_manager, "Менеджер кол-центра", "Обрабатывает заявки с сайта и связывается с клиентами")
+
+System(deposit_system, "Система открытия депозитов онлайн", "Позволяет клиентам подавать заявки на депозиты через онлайн-каналы, обрабатывает заявки и управляет ставками")
+
+System_Ext(abs, "АБС", "Автоматизированная банковская система. Хранит данные о клиентах, счетах и депозитах. Обрабатывает заявки на депозиты")
+System_Ext(call_center_system, "Система кол-центра", "Система для работы менеджеров кол-центра с заявками клиентов")
+System_Ext(sms_gateway, "СМС-шлюз телеком-оператора", "Внешний сервис для отправки СМС-уведомлений клиентам")
+
+Rel(client, deposit_system, "Просматривает депозиты, подаёт заявку", "HTTPS")
+Rel(back_office_manager, deposit_system, "Обрабатывает заявки, управляет ставками")
+Rel(call_center_manager, deposit_system, "Обрабатывает заявки с сайта")
+Rel(deposit_system, abs, "Создание и обработка заявок на депозиты", "REST API / Очередь сообщений")
+Rel(deposit_system, call_center_system, "Передача заявок с сайта", "REST API")
+Rel(deposit_system, sms_gateway, "Отправка СМС для подтверждения и уведомлений", "REST API")
+Rel(call_center_manager, call_center_system, "Работает с заявками")
+Rel(back_office_manager, abs, "Работает с заявками")
+
+@enduml
+
